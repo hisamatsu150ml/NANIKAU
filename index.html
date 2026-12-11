@@ -30,18 +30,22 @@
 /* VOICE: light, playful, quick — a pocket quest log for errands
    IDEA: a quest board; every item is a task, GET is the trophy stamp
    PICTURE: the list itself, under an ink band holding the store tabs
+   COLOUR and TYPE: ink band #15151c, white sheet, trophy gold #ffc21a; Dela Gothic One logo + M PLUS Rounded 1c
    LAYOUT: one column max 560px, sticky band with tabs, list, presets below */
 :root{color-scheme:light;--bg:#f3f3f6;--card:#fff;--ink:#15151c;--mute:#7a7a88;--line:#e4e4ea;--band:#15151c;--gold:#ffc21a;--gold2:#ffdd6b;--soft:#ececf1}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic UI","Noto Sans JP",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "M PLUS Rounded 1c",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button,input,textarea{font:inherit;color:inherit}
-button{cursor:pointer;border:0;background:none;touch-action:manipulation}
+button{cursor:pointer;border:0;background:none}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .band{position:sticky;top:0;z-index:5;background:var(--band);color:#fff;padding:14px max(4vw,14px) 0}
 .wrap{max-width:560px;margin:0 auto}
 .top{display:flex;align-items:center;gap:10px}
-.logo{font:400 28px/1 Dela,sans-serif;letter-spacing:.02em;margin:0}
+.logo{font:400 28px/1 "Dela Gothic One",sans-serif;letter-spacing:.02em;margin:0}
 .logo b{color:var(--gold);font-weight:400}
+.sync{margin-left:auto;font-size:12px;color:#b9b9c6;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.sync i{width:8px;height:8px;border-radius:50%;background:#777}
+.sync.on i{background:#3ddc84}.sync.wait i{background:var(--gold)}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding:14px 0 12px;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:none;min-height:40px;padding:0 14px;border-radius:999px;background:#262631;color:#d8d8e2;font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px;white-space:nowrap}
@@ -54,10 +58,10 @@ main{padding:16px max(4vw,14px) 60px}
 .icon{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--mute);font-size:18px}
 .icon:hover{background:var(--soft)}
 .prog{margin-left:auto;text-align:right;font-size:13px;color:var(--mute);white-space:nowrap}
-.prog b{font:400 18px Dela,sans-serif;color:var(--ink)}
+.prog b{font:400 18px "Dela Gothic One";color:var(--ink)}
 .bar{height:8px;border-radius:4px;background:var(--soft);overflow:hidden;margin-bottom:14px}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#ff9d1a);border-radius:4px;transition:width .35s}
-.clear{display:none;align-items:center;justify-content:center;gap:8px;background:var(--band);color:var(--gold);border-radius:14px;padding:10px;margin-bottom:14px;font:400 17px Dela,sans-serif}
+.clear{display:none;align-items:center;justify-content:center;gap:8px;background:var(--band);color:var(--gold);border-radius:14px;padding:10px;margin-bottom:14px;font:400 17px "Dela Gothic One"}
 .clear.show{display:flex}
 form.add{display:flex;gap:8px;margin-bottom:12px}
 .in{flex:1;height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);padding:0 14px;font-size:16px}
@@ -65,13 +69,13 @@ form.add{display:flex;gap:8px;margin-bottom:12px}
 .btn{height:48px;padding:0 18px;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:800;white-space:nowrap}
 .list{display:grid;gap:8px}
 .it{background:var(--card);border-radius:16px;padding:10px 10px 10px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"n q g" "m m g";gap:2px 8px;align-items:center;box-shadow:0 1px 0 var(--line);transition:opacity .2s}
-.it .n{grid-area:n;border:0;background:none;font-weight:800;font-size:21px;line-height:1.3;padding:4px 0;width:100%}
+.it .n{grid-area:n;border:0;background:none;font-weight:800;font-size:18px;line-height:1.3;padding:4px 0;width:100%}
 .it .m{grid-area:m;border:0;background:none;font-size:13px;color:var(--mute);padding:2px 0;width:100%}
 .it input:focus{outline:none;background:var(--soft);border-radius:6px}
 .q{grid-area:q;display:flex;align-items:center;background:var(--soft);border-radius:12px}
 .q button{width:34px;height:40px;font-size:20px;font-weight:700}
 .q span{min-width:22px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
-.get{grid-area:g;height:44px;padding:0 12px;border-radius:12px;background:var(--gold);color:#15151c;font:400 14px Dela,sans-serif;white-space:nowrap;box-shadow:0 3px 0 #d79a00}
+.get{grid-area:g;height:44px;padding:0 12px;border-radius:12px;background:var(--gold);color:#15151c;font:400 14px "Dela Gothic One";white-space:nowrap;box-shadow:0 3px 0 #d79a00}
 .get:active{transform:translateY(2px);box-shadow:0 1px 0 #d79a00}
 .del{grid-area:x;width:32px;height:28px;color:var(--mute);font-size:15px;justify-self:end}
 .it.got{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
@@ -108,10 +112,11 @@ section.pre h3 small{color:var(--mute);font-weight:500}
 @media(min-width:700px){.ov{align-items:center}}
 
 /* polish */
-
-.band{background:radial-gradient(120% 160% at 50% -20%,#352a66 0,#15151c 62%);padding-top:12px;box-shadow:0 6px 14px -8px #0008}
+body{background:var(--bg) radial-gradient(60% 30% at 50% 0,#fff3cf,transparent)}
+.band{background:radial-gradient(120% 160% at 50% -20%,#352a66 0,#15151c 62%);padding-top:12px;box-shadow:0 10px 30px -14px #0009}
 .top{position:relative;display:block;padding-top:24px}
 .logo{margin:0;line-height:0}.logo svg{display:block;width:100%;height:auto;max-height:150px}
+.sync{position:absolute;top:0;right:0;background:#ffffff14;border-radius:999px;padding:4px 10px;font-size:11px}
 .tabs{padding:6px 0 14px}
 .tab{background:#ffffff14;color:#e6e6f0;min-height:42px;padding:0 16px;transition:background .2s}
 .tab.on{background:var(--gold);color:#15151c;box-shadow:0 6px 16px -6px #ffc21a99}
@@ -120,7 +125,7 @@ section.pre h3 small{color:var(--mute);font-weight:500}
 main{padding-top:22px}
 .head h2{font-size:30px;font-weight:800;letter-spacing:.01em}
 .bar{height:10px;border-radius:5px;box-shadow:inset 0 1px 2px #0002}
-
+.bar i{box-shadow:0 0 12px #ffc21a99}
 .in{border-radius:16px;height:52px;box-shadow:0 4px 14px -10px #0004}
 .btn{height:52px;border-radius:16px;background:var(--gold);color:#15151c;box-shadow:0 4px 0 #d79a00}
 .btn:active{transform:translateY(2px);box-shadow:0 2px 0 #d79a00}
@@ -128,14 +133,15 @@ main{padding-top:22px}
 .it{border-radius:22px;padding:12px 12px 12px 18px;box-shadow:0 10px 24px -16px #0006,0 0 0 1px var(--line);gap:4px 10px}
 .it .m{background:var(--soft);border-radius:999px;padding:5px 12px;margin-top:6px;width:fit-content;max-width:100%;min-width:9em;font-size:13px}
 .q{border-radius:999px;background:var(--soft)}.q button{width:38px;height:42px}
-.get{align-self:stretch;height:auto;min-height:64px;min-width:84px;padding:0 16px;border-radius:16px;font-size:17px;background:linear-gradient(#ffd84d,#ffb400);box-shadow:0 4px 0 #d79a00}
+.get{align-self:stretch;height:auto;min-height:64px;min-width:76px;padding:0 16px;border-radius:16px;font-size:17px;background:linear-gradient(#ffd84d,#ffb400);box-shadow:0 4px 0 #d79a00}
 .get:active{box-shadow:0 1px 0 #d79a00}
 .it.got{box-shadow:inset 0 0 0 1.5px var(--line);background:transparent}
 .chip{border-radius:14px;box-shadow:0 0 0 1.5px var(--line),0 6px 14px -10px #0005}
 .dlg{border-radius:26px}.empty{border-radius:22px}
-@media(max-width:380px){.it .n{font-size:19px}.get{padding:0 11px}}
+@media(max-width:380px){.it .n{font-size:17px}.get{padding:0 10px;min-width:70px}}
 
 /* refine */
+#sync{display:none}
 .top{padding-top:6px}
 .band{border-radius:0 0 28px 28px;padding-bottom:2px}
 .tabs{padding:8px 24px 16px 0;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
@@ -164,25 +170,67 @@ section.pre h3{margin-bottom:12px}
 .chip.new{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);border:0}
 .chip.new button{color:var(--mute)}
 
-.q span{font:400 22px/1 Dela,sans-serif;min-width:32px;font-variant-numeric:tabular-nums}
-.q button{width:36px;height:42px;font-size:20px;color:var(--mute)}
+.q span{font:400 22px/1 "Dela Gothic One",sans-serif;min-width:26px;font-variant-numeric:tabular-nums}
+.q button{width:30px;height:42px;font-size:20px;color:var(--mute)}
 .note{margin:14px 0 0;font-size:12px;line-height:1.7;color:var(--mute);text-align:center}
 
-/* desktop: wrap tabs, wheel scrolls sideways */
-.tabs{scrollbar-width:thin;scrollbar-color:#ffffff40 transparent}
-@media(min-width:600px){.tabs{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none;padding-right:0}}
+/* v4: name on its own line (2 lines max), qty + GET on the bottom row */
+.it{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n n" "m m" "q g";gap:6px 10px;align-items:center}
+.it .n{grid-area:n;width:min(100%,12.6em);font-size:18px;line-height:1.3;height:auto;min-height:0;resize:none;overflow:hidden;border:0;background:none;padding:4px 0;font-weight:800;white-space:pre-wrap;word-break:break-all}
+.it .n:focus{outline:none;background:var(--soft);border-radius:8px}
+.it .m{grid-area:m;margin-top:4px;font-size:13px;padding:4px 0}
+.q{grid-area:q;justify-self:start}
+.get{grid-area:g;height:48px;min-height:48px;min-width:84px;align-self:center}
+@media(max-width:340px){.it .n{font-size:15px}}
+
+/* v5: qty above GET (1 : 1.5), larger name */
+.it{grid-template-columns:minmax(0,1fr) 88px;grid-template-areas:"n q" "m g";gap:8px 10px;align-items:start;padding:12px 12px 12px 16px}
+.it .n{grid-area:n;align-self:start;font-size:22px;width:100%}
+.it .m{grid-area:m;align-self:start;margin-top:0}
+.q{grid-area:q;justify-self:stretch;align-self:start;height:40px;padding:0 4px;justify-content:space-between}
+.q button{width:28px;height:40px}
+.get{grid-area:g;justify-self:stretch;align-self:start;width:88px;min-width:0;height:60px;min-height:60px;font-size:16px;padding:0 4px}
+@media(max-width:340px){.it{grid-template-columns:minmax(0,1fr) 80px}.get{width:80px}}
+
+/* v6: fixed-height card; name (max 2 lines) top-left, memo bottom-left, qty above GET on the right */
+.it{grid-template-columns:minmax(0,1fr) 88px;grid-template-rows:40px 60px;grid-template-areas:"n q" "n g";gap:8px 8px;align-items:start;padding:12px 10px 12px 16px}
+.it .n{grid-area:n;align-self:start;padding:2px 0;line-height:1.25}
+.it .m{grid-area:2/1/3/2;align-self:end;margin:0;padding:3px 0;line-height:1.2}
+.it .m:focus{padding:3px 8px}
+@media(max-width:340px){.it{grid-template-columns:minmax(0,1fr) 80px}}
+
+/* v7 experiment: 10 chars/line, 16 max, more breathing room */
+.it{grid-template-columns:minmax(0,1fr) 88px;grid-template-rows:40px 60px;gap:8px 16px;padding:22px 12px 22px 22px}
+.it .n{padding:0;line-height:1.25}
+.it .m{font-size:15.5px;padding:0;margin-bottom:0}
+.it .m:focus{padding:2px 8px}
+@media(max-width:340px){.it{grid-template-columns:minmax(0,1fr) 80px;gap:8px 12px;padding:22px 10px 22px 22px}}
+
+/* v8: compact card — name+memo stacked together, qty/GET column 34:51 */
+.it{grid-template-columns:minmax(0,1fr) 88px;grid-template-rows:34px 51px;grid-template-areas:"L q" "L g";gap:6px 16px;padding:14px 12px 14px 22px;align-items:start}
+.it .L{grid-area:L;align-self:center;min-width:0;display:flex;flex-direction:column;gap:3px}
+.it .L .n{grid-area:auto}
+.it .L .m{grid-area:auto;align-self:flex-start;margin:0;padding:0;line-height:1.2}
+.q{height:34px}.q button{height:34px}
+.get{height:51px;min-height:51px;font-size:16px}
+@media(max-width:340px){.it{grid-template-columns:minmax(0,1fr) 80px;gap:6px 12px;padding:14px 10px 14px 22px}}
+
+/* v9: name+memo live inside the qty/GET column height (91px), 8px apart, card padding 11px */
+.it{padding:11px 12px 11px 22px}
+.it .L{align-self:stretch;justify-content:center;gap:8px}
+@media(max-width:340px){.it{padding:11px 10px 11px 22px}}
 </style>
 </head>
 <body>
 <header class="band"><div class="wrap">
-  <div class="top"><h1 class="logo"><svg viewBox="62 22 462 122" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="NANIKAU なにかう？ おつかいクエスト"><g transform="translate(34 0)"><g transform="rotate(-6 75 80)"><path d="M52 62C50 28 100 28 98 62" fill="none" stroke="#ffc21a" stroke-width="7" stroke-linecap="round"/><path d="M46 58h58q10 0 11 10l5 46q1 10-9 10H39q-10 0-9-10l5-46q1-10 11-10z" fill="#ffc21a"/><path d="M33 106h84l1 8q1 10-9 10H39q-10 0-9-10z" fill="#f29a00"/><circle cx="62" cy="82" r="5.5" fill="#15151c"/><circle cx="88" cy="82" r="5.5" fill="#15151c"/><path d="M63 95q12 12 24 0" fill="none" stroke="#15151c" stroke-width="5" stroke-linecap="round"/><circle cx="53" cy="93" r="5" fill="#ff7a59" opacity=".8"/><circle cx="97" cy="93" r="5" fill="#ff7a59" opacity=".8"/></g><path d="M118 36l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#fff"/><text x="140" y="104" font-family="Chango,sans-serif" font-size="60" fill="#fff" letter-spacing="1" textLength="345" lengthAdjust="spacingAndGlyphs">NANI<tspan fill="#ffc21a">KAU</tspan></text><text x="144" y="136" font-family="'Hiragino Maru Gothic ProN','Hiragino Sans','Yu Gothic UI','Noto Sans JP',system-ui,sans-serif" font-weight="900" font-size="15" fill="#b9b9c6" letter-spacing="5">なにかう？ おつかいクエスト</text></g></svg></h1></div>
+  <div class="top"><h1 class="logo"><svg viewBox="62 22 462 122" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="NANIKAU なにかう？ おつかいクエスト"><g transform="translate(34 0)"><g transform="rotate(-6 75 80)"><path d="M52 62C50 28 100 28 98 62" fill="none" stroke="#ffc21a" stroke-width="7" stroke-linecap="round"/><path d="M46 58h58q10 0 11 10l5 46q1 10-9 10H39q-10 0-9-10l5-46q1-10 11-10z" fill="#ffc21a"/><path d="M33 106h84l1 8q1 10-9 10H39q-10 0-9-10z" fill="#f29a00"/><circle cx="62" cy="82" r="5.5" fill="#15151c"/><circle cx="88" cy="82" r="5.5" fill="#15151c"/><path d="M63 95q12 12 24 0" fill="none" stroke="#15151c" stroke-width="5" stroke-linecap="round"/><circle cx="53" cy="93" r="5" fill="#ff7a59" opacity=".8"/><circle cx="97" cy="93" r="5" fill="#ff7a59" opacity=".8"/></g><path d="M118 36l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#fff"/><text x="140" y="104" font-family="Chango,'M PLUS Rounded 1c',sans-serif" font-size="60" fill="#fff" letter-spacing="1" textLength="345" lengthAdjust="spacingAndGlyphs">NANI<tspan fill="#ffc21a">KAU</tspan></text><text x="144" y="136" font-family="'Zen Maru Gothic','M PLUS Rounded 1c',sans-serif" font-weight="900" font-size="15" fill="#b9b9c6" letter-spacing="5">なにかう？ おつかいクエスト</text></g></svg></h1><div class="sync wait" id="sync"><i></i><span>よみこみ中</span></div></div>
   <nav class="tabs" id="tabs" aria-label="おみせ"></nav>
 </div></header>
 <main class="wrap">
   <div class="head"><h2 id="sname"></h2><button class="icon" id="sedit" aria-label="おみせを編集">✎</button><div class="prog"><span>QUEST</span><b id="pn">0/0</b></div></div>
   <div class="bar"><i id="pbar" style="width:0"></i></div>
   <div class="clear" id="clear">QUEST CLEAR 🏆</div>
-  <form class="add" id="addf"><input class="in" id="addi" placeholder="なにかう？" maxlength="30" autocomplete="off"><button class="btn" aria-label="追加">＋ 追加</button></form>
+  <form class="add" id="addf"><input class="in" id="addi" placeholder="なにかう？（16字まで）" maxlength="16" autocomplete="off"><button class="btn" aria-label="追加">＋ 追加</button></form>
   <div class="list" id="list"></div>
   <div class="sub"><span style="color:var(--mute);font-size:12px;align-self:center;margin-right:auto">商品名を空にすると削除</span><button class="link" id="clrgot">GET済みを消す</button></div>
   <section class="pre"><h3>プリセット <small id="pcount"></small></h3><div class="chips" id="chips"></div></section>
@@ -199,21 +247,27 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const uid=()=>Math.random().toString(36).slice(2,9);
 const blank=(name,order)=>({name,order,items:[],presets:[]});
 let S={};DEF.forEach(([id,n],i)=>S[id]=blank(n,i));
-let cur="s1",lt=0;
+let cur="s1",db=null,col=null,ready=false,dirty=new Set(),writing={},again={},timers={},pending=false;
 const clean=d=>({name:String(d.name||"おみせ").slice(0,12),order:+d.order||0,
-  items:(Array.isArray(d.items)?d.items:[]).map(x=>({id:String(x.id||uid()),name:String(x.name||""),qty:Math.max(1,Math.min(99,+x.qty||1)),memo:String(x.memo||"").slice(0,15),got:!!x.got})),
-  presets:(Array.isArray(d.presets)?d.presets:[]).slice(0,MAXP).map(p=>({id:String(p.id||uid()),name:String(p.name||"プリセット"),items:(Array.isArray(p.items)?p.items:[]).map(x=>({name:String(x.name||""),qty:Math.max(1,+x.qty||1)})).filter(x=>x.name)}))});
+  items:(Array.isArray(d.items)?d.items:[]).map(x=>({id:String(x.id||uid()),name:String(x.name||"").slice(0,16),qty:Math.max(1,Math.min(99,+x.qty||1)),memo:String(x.memo||"").slice(0,6),got:!!x.got})),
+  presets:(Array.isArray(d.presets)?d.presets:[]).slice(0,MAXP).map(p=>({id:String(p.id||uid()),name:String(p.name||"プリセット"),items:(Array.isArray(p.items)?p.items:[]).map(x=>({name:String(x.name||"").slice(0,6),qty:Math.max(1,+x.qty||1)})).filter(x=>x.name)}))});
 try{const c=JSON.parse(localStorage.getItem(KEY)||"null");if(c&&c.S){for(const k in c.S)S[k]=clean(c.S[k]);if(S[c.cur])cur=c.cur}}catch(e){}
 const local=()=>{try{localStorage.setItem(KEY,JSON.stringify({S,cur}))}catch(e){}};
 const ids=()=>Object.keys(S).sort((a,b)=>S[a].order-S[b].order||a.localeCompare(b));
 const st=()=>S[cur];
 
 function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("show"),1600)}
-function save(){clearTimeout(lt);lt=setTimeout(local,250)}
-const flushNow=()=>{clearTimeout(lt);local()};
-addEventListener("pagehide",flushNow);
-document.addEventListener("visibilitychange",()=>{if(document.hidden)flushNow()});
-try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+function setSync(c,t){$("sync").className="sync "+c;$("sync").querySelector("span").textContent=t}
+
+function save(id){local();dirty.add(id);if(!ready)return;clearTimeout(timers[id]);timers[id]=setTimeout(()=>flush(id),450)}
+async function flush(id){
+  if(!col)return;if(writing[id]){again[id]=true;return}
+  writing[id]=true;dirty.delete(id);
+  try{S[id]?await col.doc(id).set(JSON.parse(JSON.stringify(S[id]))):await col.doc(id).delete()}
+  catch(e){dirty.add(id);if(e&&e.code==="quota_exceeded")toast("保存できませんでした");else setSync("wait","再接続中")}
+  writing[id]=false;if(again[id]){again[id]=false;flush(id)}
+}
+
 function renderTabs(){
   const L=ids();
   $("tabs").innerHTML=L.map(id=>{const n=S[id].items.filter(x=>!x.got).length;return`<button class="tab${id===cur?" on":""}" data-t="${id}">${esc(S[id].name)}${n?`<em>${n}</em>`:""}</button>`}).join("")+
@@ -221,13 +275,16 @@ function renderTabs(){
   const on=$("tabs").querySelector(".on");on&&on.scrollIntoView({block:"nearest",inline:"nearest"});
 }
 function itemHTML(x){return`<div class="it${x.got?" got":""}" data-i="${esc(x.id)}">
-  <input class="n" value="${esc(x.name)}" maxlength="30" aria-label="商品名">
+  <div class="L"><textarea class="n" rows="1" maxlength="16" aria-label="商品名">${esc(x.name)}</textarea>
+  <input class="m" value="${esc(x.memo)}" maxlength="6" placeholder="＋ メモ（6字）" aria-label="メモ"></div>
   <div class="q"><button data-a="minus" aria-label="へらす">−</button><span>${x.qty}</span><button data-a="plus" aria-label="ふやす">＋</button></div>
-  <button class="get" data-a="get">${x.got?"もどす":"GET🏆"}</button>
-  <input class="m" value="${esc(x.memo)}" maxlength="15" placeholder="＋ メモ（15字）" aria-label="メモ"></div>`}
+  <button class="get" data-a="get">${x.got?"もどす":"GET🏆"}</button></div>`}
+function fitNames(){document.querySelectorAll("#list .n").forEach(el=>{el.style.width="100%";const w=el.clientWidth,len=[...el.value].length;let fs=Math.min(21,w/10.05);if(len<10)fs=Math.min(fs+4,w/Math.max(len,1)/1.01);fs=Math.max(13,fs);el.style.fontSize=fs+"px";el.style.width=Math.min(w,fs*10.05)+"px";el.style.height="auto";el.style.height=el.scrollHeight+"px"})}
+addEventListener("resize",()=>fitNames());
 function renderList(){
   const s=st(),it=[...s.items.filter(x=>!x.got),...s.items.filter(x=>x.got)];
   $("list").innerHTML=it.length?it.map(itemHTML).join(""):`<div class="empty">リストは空っぽ。上から追加するか、プリセットで一括登録！</div>`;
+  fitNames();
   progress();
 }
 function progress(){
@@ -241,6 +298,7 @@ function renderPresets(){
     (p.length<MAXP?`<div class="chip new"><button data-a="pnew">＋ プリセットを作る</button></div>`:"");
 }
 function render(){$("sname").textContent=st().name;renderTabs();renderList();renderPresets()}
+function busy(){const a=document.activeElement;return a&&a.tagName==="INPUT"&&$("list").contains(a)}
 
 /* list events */
 const findItem=el=>{const r=el.closest(".it");return r&&st().items.find(x=>x.id===r.dataset.i)};
@@ -250,18 +308,19 @@ $("list").addEventListener("click",e=>{
   else if(a==="get"){x.got=!x.got;renderList();renderTabs();if(x.got){const r=$("list").querySelector(`[data-i="${CSS.escape(x.id)}"]`);r&&r.classList.add("pop")}
     if(x.got&&s.items.every(i=>i.got))toast("QUEST CLEAR！おつかれさま🏆")}
   else if(a==="del"){s.items=s.items.filter(i=>i!==x);renderList();renderTabs()}
-  save();
+  save(cur);
 });
 $("list").addEventListener("input",e=>{const x=findItem(e.target);if(!x)return;
-  if(e.target.classList.contains("n"))x.name=e.target.value;else x.memo=e.target.value.slice(0,15);save()});
+  if(e.target.classList.contains("n")){x.name=e.target.value.replace(/\n/g,"");if(x.name!==e.target.value)e.target.value=x.name;fitNames()}else x.memo=e.target.value.slice(0,6);save(cur)});
 $("list").addEventListener("focusout",e=>{const x=findItem(e.target);
-  if(x&&e.target.classList.contains("n")&&!x.name.trim()){st().items=st().items.filter(i=>i!==x);save();renderList();renderTabs();return}});
+  if(x&&e.target.classList.contains("n")&&!x.name.trim()){st().items=st().items.filter(i=>i!==x);save(cur);renderList();renderTabs();return}
+  setTimeout(()=>{if(!busy()&&pending){pending=false;render()}},0)});
+$("list").addEventListener("keydown",e=>{if(e.target.classList.contains("n")&&e.key==="Enter"){e.preventDefault();e.target.blur()}});
 $("addf").addEventListener("submit",e=>{e.preventDefault();const v=$("addi").value.trim();if(!v)return;
-  st().items.push({id:uid(),name:v,qty:1,memo:"",got:false});$("addi").value="";renderList();renderTabs();save()});
-$("clrgot").addEventListener("click",()=>{const s=st(),n=s.items.filter(x=>x.got).length;s.items=s.items.filter(x=>!x.got);renderList();save();toast(n+"件を片づけました")});
+  st().items.push({id:uid(),name:v.slice(0,16),qty:1,memo:"",got:false});$("addi").value="";renderList();renderTabs();save(cur)});
+$("clrgot").addEventListener("click",()=>{const s=st(),n=s.items.filter(x=>x.got).length;s.items=s.items.filter(x=>!x.got);renderList();save(cur);toast(n+"件を片づけました")});
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
   if(b.id==="addstore")return storeDlg(null);cur=b.dataset.t;local();render()});
-$("tabs").addEventListener("wheel",e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&$("tabs").scrollWidth>$("tabs").clientWidth){$("tabs").scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
 $("sedit").addEventListener("click",()=>storeDlg(cur));
 
 /* presets */
@@ -270,14 +329,15 @@ $("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
   if(a==="pedit")return presetDlg(p);
   let n=0;p.items.forEach(pi=>{const ex=s.items.find(x=>x.name===pi.name);
     if(ex){if(ex.got){ex.got=false;ex.qty=pi.qty;n++}}else{s.items.push({id:uid(),name:pi.name,qty:pi.qty,memo:"",got:false});n++}});
-  renderList();renderTabs();save();toast(n?`「${p.name}」から${n}件追加`:"もう全部リストにあります")});
+  renderList();renderTabs();save(cur);toast(n?`「${p.name}」から${n}件追加`:"もう全部リストにあります")});
 
 /* dialogs */
 function open(html){$("dlg").innerHTML=html;$("ov").classList.add("show");const f=$("dlg").querySelector("input,textarea");f&&f.focus()}
 function close(){$("ov").classList.remove("show")}
 $("ov").addEventListener("click",e=>{if(e.target===$("ov")||e.target.dataset.a==="cancel")close()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
-const parse=t=>t.split("\n").map(l=>l.trim()).filter(Boolean).slice(0,30).map(l=>{const m=l.match(/^(.*?)[\s　×x*]+(\d{1,2})$/);return m?{name:m[1].trim().slice(0,30),qty:Math.max(1,+m[2])}:{name:l.slice(0,30),qty:1}}).filter(x=>x.name);
+const zen=t=>t.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248));
+const parse=t=>t.split("\n").map(l=>l.trim()).filter(Boolean).slice(0,30).map(l=>{const m=zen(l).match(/^(.*?)[ 　]+(\d{1,2})$/);return m?{name:m[1].trim().slice(0,16),qty:Math.max(1,+m[2])}:{name:l.slice(0,16),qty:1}}).filter(x=>x.name);
 const lines=items=>items.map(x=>x.qty>1?`${x.name} ${x.qty}`:x.name).join("\n");
 function presetDlg(p){
   open(`<h4>${p?"プリセットを編集":"プリセットを作る"}</h4>
@@ -285,20 +345,20 @@ function presetDlg(p){
   <label>商品（1行に1つ。「牛乳 2」で個数）<textarea id="ptx" placeholder="牛乳&#10;たまご&#10;食パン 2">${esc(p?lines(p.items):"")}</textarea></label>
   <div class="row"><button class="ghost" id="pfrom">いまのリストから</button>${p?`<button class="ghost warn" id="pdel">削除</button>`:""}<span class="sp"></span><button class="ghost" data-a="cancel">やめる</button><button class="btn" id="pok">保存</button></div>`);
   $("pfrom").onclick=()=>{$("ptx").value=lines(st().items)};
-  if(p)$("pdel").onclick=()=>{st().presets=st().presets.filter(x=>x!==p);save();renderPresets();close()};
+  if(p)$("pdel").onclick=()=>{st().presets=st().presets.filter(x=>x!==p);save(cur);renderPresets();close()};
   $("pok").onclick=()=>{const items=parse($("ptx").value);if(!items.length)return toast("商品を1つ以上入れてね");
     const name=$("pnm").value.trim()||"プリセット";
-    if(p){p.name=name;p.items=items}else st().presets.push({id:uid(),name,items});save();renderPresets();close()};
+    if(p){p.name=name;p.items=items}else st().presets.push({id:uid(),name,items});save(cur);renderPresets();close()};
 }
 function storeDlg(id){
   const extra=id&&EXTRA.includes(id);
   open(`<h4>${id?"おみせを編集":"おみせを追加"}</h4>
   <label>おみせの名前<input class="in" id="snm" maxlength="12" value="${esc(id?S[id].name:"")}" placeholder="例：八百屋"></label>
   <div class="row">${id?`<button class="ghost warn" id="sclr">リストを全部消す</button>`:""}${extra?`<button class="ghost warn" id="sdel">おみせを削除</button>`:""}<span class="sp"></span><button class="ghost" data-a="cancel">やめる</button><button class="btn" id="sok">${id?"保存":"追加"}</button></div>`);
-  if(id)$("sclr").onclick=()=>{$("sclr").textContent="もう一度押すと消えます";$("sclr").onclick=()=>{S[id].items=[];save();render();close()}};
-  if(extra)$("sdel").onclick=()=>{$("sdel").textContent="もう一度押すと削除";$("sdel").onclick=()=>{delete S[id];cur="s1";save();render();close()}};
+  if(id)$("sclr").onclick=()=>{$("sclr").textContent="もう一度押すと消えます";$("sclr").onclick=()=>{S[id].items=[];save(id);render();close()}};
+  if(extra)$("sdel").onclick=()=>{$("sdel").textContent="もう一度押すと削除";$("sdel").onclick=()=>{delete S[id];cur="s1";save(id);render();close()}};
   $("sok").onclick=()=>{const n=$("snm").value.trim();if(!n)return toast("名前を入れてね");
-    if(id){S[id].name=n;save()}else{const e=EXTRA.find(k=>!S[k]);if(!e)return close();S[e]=blank(n,10+EXTRA.indexOf(e));cur=e;save()}
+    if(id){S[id].name=n;save(id)}else{const e=EXTRA.find(k=>!S[k]);if(!e)return close();S[e]=blank(n,10+EXTRA.indexOf(e));cur=e;save(e)}
     render();close()};
 }
 render();
@@ -310,7 +370,6 @@ $("bkin").onclick=()=>{
   $("bkr").onclick=()=>{try{const o=JSON.parse($("bkt").value.trim());if(o.app!=="nanikau"||!o.S)throw 0;const N={};
     for(const k in o.S)if(/^(s[1-5]|e[1-5])$/.test(k))N[k]=clean(o.S[k]);
     if(!DEF.every(([id])=>N[id]))throw 0;S=N;cur="s1";local();render();close();toast("復元しました")}catch(e){toast("読み込めませんでした")}}};
-
 
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }
