@@ -155,6 +155,10 @@ section.pre h3{margin-bottom:12px}
 .q span{font:400 22px/1 Dela,sans-serif;min-width:32px;font-variant-numeric:tabular-nums}
 .q button{width:36px;height:42px;font-size:20px;color:var(--mute)}
 .note{margin:14px 0 0;font-size:12px;line-height:1.7;color:var(--mute);text-align:center}
+
+/* desktop: wrap tabs, wheel scrolls sideways */
+.tabs{scrollbar-width:thin;scrollbar-color:#ffffff40 transparent}
+@media(min-width:600px){.tabs{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none;padding-right:0}}
 </style>
 </head>
 <body>
@@ -245,6 +249,7 @@ $("addf").addEventListener("submit",e=>{e.preventDefault();const v=$("addi").val
 $("clrgot").addEventListener("click",()=>{const s=st(),n=s.items.filter(x=>x.got).length;s.items=s.items.filter(x=>!x.got);renderList();save();toast(n+"件を片づけました")});
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
   if(b.id==="addstore")return storeDlg(null);cur=b.dataset.t;local();render()});
+$("tabs").addEventListener("wheel",e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&$("tabs").scrollWidth>$("tabs").clientWidth){$("tabs").scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
 $("sedit").addEventListener("click",()=>storeDlg(cur));
 
 /* presets */
