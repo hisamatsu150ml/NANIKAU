@@ -2,9 +2,8 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NANIKAU</title>
-<meta name="claude:search" content="NANIKAU is a personal shopping list app organised by store tabs. Each tab holds a list of things to buy with quantity steppers, short memos and a GET button that greys out an item once it is in the basket, plus up to five presets for bulk-adding regular buys. It looks like a compact dark-banded mobile app with gold trophy buttons, like a quest checklist or to-do list for errands.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#15151c">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -25,8 +24,11 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://hisamatsu150ml.github.io/NANIKAU/og.jpg">
+<meta name="claude:search" content="NANIKAU is a personal shopping list app organised by store tabs. Each tab holds a list of things to buy with quantity steppers, short memos and a GET button that greys out an item once it is in the basket, plus up to five presets for bulk-adding regular buys. It looks like a compact dark-banded mobile app with gold trophy buttons, like a quest checklist or to-do list for errands.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Chango&family=Zen+Maru+Gothic:wght@900&display=swap" rel="stylesheet">
 <style>
-@font-face{font-family:Dela;src:url(fonts/dela.woff2) format("woff2");font-display:swap}@font-face{font-family:Chango;src:url(fonts/chango.woff2) format("woff2");font-display:swap}
 /* VOICE: light, playful, quick — a pocket quest log for errands
    IDEA: a quest board; every item is a task, GET is the trophy stamp
    PICTURE: the list itself, under an ink band holding the store tabs
@@ -34,14 +36,14 @@
    LAYOUT: one column max 560px, sticky band with tabs, list, presets below */
 :root{color-scheme:light;--bg:#f3f3f6;--card:#fff;--ink:#15151c;--mute:#7a7a88;--line:#e4e4ea;--band:#15151c;--gold:#ffc21a;--gold2:#ffdd6b;--soft:#ececf1}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic UI","Noto Sans JP",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "M PLUS Rounded 1c",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .band{position:sticky;top:0;z-index:5;background:var(--band);color:#fff;padding:14px max(4vw,14px) 0}
 .wrap{max-width:560px;margin:0 auto}
 .top{display:flex;align-items:center;gap:10px}
-.logo{font:400 28px/1 Dela,sans-serif;letter-spacing:.02em;margin:0}
+.logo{font:400 28px/1 "Dela Gothic One",sans-serif;letter-spacing:.02em;margin:0}
 .logo b{color:var(--gold);font-weight:400}
 .sync{margin-left:auto;font-size:12px;color:#b9b9c6;display:flex;align-items:center;gap:6px;white-space:nowrap}
 .sync i{width:8px;height:8px;border-radius:50%;background:#777}
@@ -58,10 +60,10 @@ main{padding:16px max(4vw,14px) 60px}
 .icon{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--mute);font-size:18px}
 .icon:hover{background:var(--soft)}
 .prog{margin-left:auto;text-align:right;font-size:13px;color:var(--mute);white-space:nowrap}
-.prog b{font:400 18px Dela,sans-serif;color:var(--ink)}
+.prog b{font:400 18px "Dela Gothic One";color:var(--ink)}
 .bar{height:8px;border-radius:4px;background:var(--soft);overflow:hidden;margin-bottom:14px}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#ff9d1a);border-radius:4px;transition:width .35s}
-.clear{display:none;align-items:center;justify-content:center;gap:8px;background:var(--band);color:var(--gold);border-radius:14px;padding:10px;margin-bottom:14px;font:400 17px Dela,sans-serif}
+.clear{display:none;align-items:center;justify-content:center;gap:8px;background:var(--band);color:var(--gold);border-radius:14px;padding:10px;margin-bottom:14px;font:400 17px "Dela Gothic One"}
 .clear.show{display:flex}
 form.add{display:flex;gap:8px;margin-bottom:12px}
 .in{flex:1;height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);padding:0 14px;font-size:16px}
@@ -75,7 +77,7 @@ form.add{display:flex;gap:8px;margin-bottom:12px}
 .q{grid-area:q;display:flex;align-items:center;background:var(--soft);border-radius:12px}
 .q button{width:34px;height:40px;font-size:20px;font-weight:700}
 .q span{min-width:22px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
-.get{grid-area:g;height:44px;padding:0 12px;border-radius:12px;background:var(--gold);color:#15151c;font:400 14px Dela,sans-serif;white-space:nowrap;box-shadow:0 3px 0 #d79a00}
+.get{grid-area:g;height:44px;padding:0 12px;border-radius:12px;background:var(--gold);color:#15151c;font:400 14px "Dela Gothic One";white-space:nowrap;box-shadow:0 3px 0 #d79a00}
 .get:active{transform:translateY(2px);box-shadow:0 1px 0 #d79a00}
 .del{grid-area:x;width:32px;height:28px;color:var(--mute);font-size:15px;justify-self:end}
 .it.got{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
@@ -170,7 +172,7 @@ section.pre h3{margin-bottom:12px}
 .chip.new{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);border:0}
 .chip.new button{color:var(--mute)}
 
-.q span{font:400 22px/1 Dela,sans-serif;min-width:26px;font-variant-numeric:tabular-nums}
+.q span{font:400 22px/1 "Dela Gothic One",sans-serif;min-width:26px;font-variant-numeric:tabular-nums}
 .q button{width:30px;height:42px;font-size:20px;color:var(--mute)}
 .note{margin:14px 0 0;font-size:12px;line-height:1.7;color:var(--mute);text-align:center}
 
@@ -223,7 +225,7 @@ section.pre h3{margin-bottom:12px}
 </head>
 <body>
 <header class="band"><div class="wrap">
-  <div class="top"><h1 class="logo"><svg viewBox="62 22 462 122" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="NANIKAU なにかう？ おつかいクエスト"><g transform="translate(34 0)"><g transform="rotate(-6 75 80)"><path d="M52 62C50 28 100 28 98 62" fill="none" stroke="#ffc21a" stroke-width="7" stroke-linecap="round"/><path d="M46 58h58q10 0 11 10l5 46q1 10-9 10H39q-10 0-9-10l5-46q1-10 11-10z" fill="#ffc21a"/><path d="M33 106h84l1 8q1 10-9 10H39q-10 0-9-10z" fill="#f29a00"/><circle cx="62" cy="82" r="5.5" fill="#15151c"/><circle cx="88" cy="82" r="5.5" fill="#15151c"/><path d="M63 95q12 12 24 0" fill="none" stroke="#15151c" stroke-width="5" stroke-linecap="round"/><circle cx="53" cy="93" r="5" fill="#ff7a59" opacity=".8"/><circle cx="97" cy="93" r="5" fill="#ff7a59" opacity=".8"/></g><path d="M118 36l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#fff"/><text x="140" y="104" font-family="Chango,sans-serif" font-size="60" fill="#fff" letter-spacing="1" textLength="345" lengthAdjust="spacingAndGlyphs">NANI<tspan fill="#ffc21a">KAU</tspan></text><text x="144" y="136" font-family="'Hiragino Maru Gothic ProN','Hiragino Sans','Yu Gothic UI','Noto Sans JP',system-ui,sans-serif" font-weight="900" font-size="15" fill="#b9b9c6" letter-spacing="5">なにかう？ おつかいクエスト</text></g></svg></h1></div>
+  <div class="top"><h1 class="logo"><svg viewBox="62 22 462 122" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="NANIKAU なにかう？ おつかいクエスト"><g transform="translate(34 0)"><g transform="rotate(-6 75 80)"><path d="M52 62C50 28 100 28 98 62" fill="none" stroke="#ffc21a" stroke-width="7" stroke-linecap="round"/><path d="M46 58h58q10 0 11 10l5 46q1 10-9 10H39q-10 0-9-10l5-46q1-10 11-10z" fill="#ffc21a"/><path d="M33 106h84l1 8q1 10-9 10H39q-10 0-9-10z" fill="#f29a00"/><circle cx="62" cy="82" r="5.5" fill="#15151c"/><circle cx="88" cy="82" r="5.5" fill="#15151c"/><path d="M63 95q12 12 24 0" fill="none" stroke="#15151c" stroke-width="5" stroke-linecap="round"/><circle cx="53" cy="93" r="5" fill="#ff7a59" opacity=".8"/><circle cx="97" cy="93" r="5" fill="#ff7a59" opacity=".8"/></g><path d="M118 36l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#fff"/><text x="140" y="104" font-family="Chango,'M PLUS Rounded 1c',sans-serif" font-size="60" fill="#fff" letter-spacing="1" textLength="345" lengthAdjust="spacingAndGlyphs">NANI<tspan fill="#ffc21a">KAU</tspan></text><text x="144" y="136" font-family="'Zen Maru Gothic','M PLUS Rounded 1c',sans-serif" font-weight="900" font-size="15" fill="#b9b9c6" letter-spacing="5">なにかう？ おつかいクエスト</text></g></svg></h1><div class="sync wait" id="sync"><i></i><span>よみこみ中</span></div></div>
   <nav class="tabs" id="tabs" aria-label="おみせ"></nav>
 </div></header>
 <main class="wrap">
@@ -371,6 +373,7 @@ $("bkin").onclick=()=>{
     for(const k in o.S)if(/^(s[1-5]|e[1-5])$/.test(k))N[k]=clean(o.S[k]);
     if(!DEF.every(([id])=>N[id]))throw 0;S=N;cur="s1";local();render();close();toast("復元しました")}catch(e){toast("読み込めませんでした")}}};
 
+setSync("","この端末だけに保存");
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }
 </script>
